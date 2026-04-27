@@ -1,1 +1,6 @@
+# Di folder PDR, buat .gitignore
+cat > .gitignore << EOF
 .env
+*.exe
+main
+EOF

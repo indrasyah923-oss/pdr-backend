@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+sheetsBase := os.Getenv("SHEETS_API_URL")
 type CompetencyCacheHandler struct {
 	service *services.CompetencyCacheService
 }
@@ -142,10 +143,10 @@ func (h *CompetencyCacheHandler) GetCombinedCache(c *gin.Context) {
 // REFRESH ALL (NEW)
 // ============================================
 func (h *CompetencyCacheHandler) RefreshAll(c *gin.Context) {
-
+	
 	// fetcher function (ambil dari Google Sheets API)
 	fetcher := func(sheet, rng string) ([][]string, error) {
-		url := "http://localhost:3000/api/sheets?sheet=" + sheet + "&range=" + rng
+		url := sheetsBase + "?sheet=" + sheet + "&range=" + rng
 
         // Kamu tetap boleh pakai net/http di Gin — tidak masalah sama sekali
 		resp, err := http.Get(url)
